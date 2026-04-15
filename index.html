@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sabari Cars – Find your perfect certified pre-owned car in Chennai. Transparent pricing, quality inspections, easy financing." />
+  <title>Sabari Cars – Find Your Perfect Car</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Phosphor Icons (lightweight icon set) -->
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       FLOATING ACTION BUTTONS (WhatsApp + Call)
+  ============================================================ -->
+  <div class="fab-group" aria-label="Quick contact buttons">
+    <a href="https://wa.me/919876543210?text=Hi%20Sabari%20Cars!%20I%20am%20interested%20in%20a%20car."
+       class="fab fab--whatsapp"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp">
+      <i class="ph-fill ph-whatsapp-logo"></i>
+      <span class="fab__label">WhatsApp</span>
+    </a>
+    <a href="tel:+919876543210"
+       class="fab fab--call"
+       aria-label="Call us">
+      <i class="ph-fill ph-phone-call"></i>
+      <span class="fab__label">Call Us</span>
+    </a>
+  </div>
+
+  <!-- ============================================================
+       HEADER / NAVBAR
+  ============================================================ -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+
+      <!-- Logo -->
+      <a href="#" class="navbar__logo" aria-label="Sabari Cars Home">
+        <span class="logo__icon">
+          <i class="ph-fill ph-steering-wheel"></i>
+        </span>
+        <span class="logo__text">
+          <strong>Sabari</strong><span>Cars</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="navbar__nav" id="nav-menu" aria-label="Main navigation">
+        <ul class="nav__list">
+          <li><a href="#cars" class="nav__link">Buy Car</a></li>
+          <li><a href="#services" class="nav__link">Services</a></li>
+          <li><a href="#about" class="nav__link">About</a></li>
+          <li><a href="#testimonials" class="nav__link">Reviews</a></li>
+          <li><a href="#contact" class="nav__link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- CTA Buttons -->
+      <div class="navbar__actions">
+        <a href="tel:+919876543210" class="btn btn--outline btn--sm">
+          <i class="ph ph-phone"></i> Call
+        </a>
+        <a href="#contact" class="btn btn--primary btn--sm">Book Test Drive</a>
+      </div>
+
+      <!-- Hamburger (Mobile) -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+        <span class="hamburger__bar"></span>
+        <span class="hamburger__bar"></span>
+        <span class="hamburger__bar"></span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav aria-label="Mobile navigation">
+      <ul class="mobile-menu__list">
+        <li><a href="#cars" class="mobile-menu__link">Buy Car</a></li>
+        <li><a href="#services" class="mobile-menu__link">Services</a></li>
+        <li><a href="#about" class="mobile-menu__link">About</a></li>
+        <li><a href="#testimonials" class="mobile-menu__link">Reviews</a></li>
+        <li><a href="#contact" class="mobile-menu__link">Contact</a></li>
+      </ul>
+      <div class="mobile-menu__actions">
+        <a href="tel:+919876543210" class="btn btn--outline btn--full">
+          <i class="ph ph-phone"></i> +91 98765 43210
+        </a>
+        <a href="#contact" class="btn btn--primary btn--full">Book Test Drive</a>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+
+    <!-- ============================================================
+         HERO SECTION
+    ============================================================ -->
+    <section class="hero" id="home" aria-label="Hero">
+      <div class="container hero__inner">
+
+        <div class="hero__content animate-fade-up">
+          <span class="hero__badge">
+            <i class="ph-fill ph-seal-check"></i> 500+ Certified Cars in Chennai
+          </span>
+          <h1 class="hero__headline">
+            Find Your <span class="text-accent">Perfect Car</span><br />
+            Stress-Free &amp; Transparent
+          </h1>
+          <p class="hero__sub">
+            Browse inspected, verified pre-owned cars with fixed prices.
+            No hidden charges. No pressure. Just the right car for you.
+          </p>
+
+          <!-- Search Bar -->
+          <div class="hero__search" role="search" aria-label="Search cars">
+            <div class="search-box">
+              <div class="search-field">
+                <label for="search-brand" class="search-field__label">Brand / Model</label>
+                <input type="text" id="search-brand" class="search-field__input" placeholder="e.g. Maruti Swift" />
+              </div>
+              <div class="search-divider" aria-hidden="true"></div>
+              <div class="search-field">
+                <label for="search-budget" class="search-field__label">Budget</label>
+                <select id="search-budget" class="search-field__input">
+                  <option value="">Any Budget</option>
+                  <option value="under5">Under ₹5 Lakh</option>
+                  <option value="5to10">₹5 – ₹10 Lakh</option>
+                  <option value="10to20">₹10 – ₹20 Lakh</option>
+                  <option value="above20">Above ₹20 Lakh</option>
+                </select>
+              </div>
+              <div class="search-divider" aria-hidden="true"></div>
+              <div class="search-field">
+                <label for="search-type" class="search-field__label">Car Type</label>
+                <select id="search-type" class="search-field__input">
+                  <option value="">Any Type</option>
+                  <option value="suv">SUV</option>
+                  <option value="sedan">Sedan</option>
+                  <option value="hatchback">Hatchback</option>
+                  <option value="muv">MUV</option>
+                </select>
+              </div>
+              <button class="search-btn" id="search-btn" type="button" aria-label="Search cars">
+                <i class="ph ph-magnifying-glass"></i>
+                <span>Search</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="hero__stats">
+            <div class="stat">
+              <strong>500+</strong>
+              <span>Cars Listed</span>
+            </div>
+            <div class="stat__divider" aria-hidden="true"></div>
+            <div class="stat">
+              <strong>200+</strong>
+              <span>Happy Buyers</span>
+            </div>
+            <div class="stat__divider" aria-hidden="true"></div>
+            <div class="stat">
+              <strong>5-Star</strong>
+              <span>Google Rating</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Image -->
+        <div class="hero__visual animate-fade-left">
+          <div class="hero__car-card">
+            <div class="hero__car-img-wrap">
+              <!-- Using a placeholder car illustration via CSS -->
+              <img
+                src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=700&q=80&auto=format"
+                alt="Featured certified car at Sabari Cars"
+                class="hero__car-img"
+                loading="eager"
+              />
+            </div>
+            <div class="hero__car-info">
+              <div>
+                <p class="car-info__name">Honda City ZX</p>
+                <p class="car-info__meta">2021 · 32,000 km · Petrol</p>
+              </div>
+              <div class="car-info__price">
+                <span class="price-label">Starting at</span>
+                <strong>₹10.5L</strong>
+              </div>
+            </div>
+          </div>
+          <!-- Floating badge -->
+          <div class="hero__badge-float">
+            <i class="ph-fill ph-seal-check"></i>
+            <span>200-Point Inspected</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TRUST BAR
+    ============================================================ -->
+    <section class="trust-bar" aria-label="Trust indicators">
+      <div class="container trust-bar__inner">
+        <div class="trust-item">
+          <i class="ph-fill ph-shield-check"></i>
+          <span>200-Point Quality Check</span>
+        </div>
+        <div class="trust-item">
+          <i class="ph-fill ph-currency-inr"></i>
+          <span>Fixed Transparent Pricing</span>
+        </div>
+        <div class="trust-item">
+          <i class="ph-fill ph-file-text"></i>
+          <span>RC Transfer Support</span>
+        </div>
+        <div class="trust-item">
+          <i class="ph-fill ph-hand-coins"></i>
+          <span>Easy Finance Options</span>
+        </div>
+        <div class="trust-item">
+          <i class="ph-fill ph-car-profile"></i>
+          <span>Free Test Drive</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FEATURED CARS
+    ============================================================ -->
+    <section class="section cars-section" id="cars" aria-labelledby="cars-heading">
+      <div class="container">
+
+        <div class="section-header animate-fade-up">
+          <span class="section-tag">Our Inventory</span>
+          <h2 class="section-title" id="cars-heading">Featured Cars</h2>
+          <p class="section-sub">Hand-picked, inspected cars ready for delivery</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters animate-fade-up" role="group" aria-label="Filter cars">
+          <button class="filter-btn active" data-filter="all">All Cars</button>
+          <button class="filter-btn" data-filter="suv">SUV</button>
+          <button class="filter-btn" data-filter="sedan">Sedan</button>
+          <button class="filter-btn" data-filter="hatchback">Hatchback</button>
+          <button class="filter-btn" data-filter="muv">MUV</button>
+
+          <!-- Price Filter -->
+          <div class="filter-price">
+            <label for="price-range" class="filter-price__label">
+              Budget: <strong id="price-display">Any</strong>
+            </label>
+            <input type="range" id="price-range" min="0" max="30" step="5"
+                   value="30" class="price-slider" aria-label="Filter by max price in lakhs" />
+          </div>
+        </div>
+
+        <!-- Car Cards Grid -->
+        <div class="cars-grid" id="cars-grid">
+
+          <!-- Card 1 -->
+          <article class="car-card animate-fade-up" data-type="suv" data-price="14">
+            <div class="car-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=500&q=80&auto=format"
+                   alt="Hyundai Creta 2022"
+                   class="car-card__img"
+                   loading="lazy" />
+              <span class="car-card__badge">Certified</span>
+              <button class="car-card__wish" aria-label="Add to wishlist">
+                <i class="ph ph-heart"></i>
+              </button>
+            </div>
+            <div class="car-card__body">
+              <div class="car-card__meta">
+                <span><i class="ph ph-calendar-blank"></i> 2022</span>
+                <span><i class="ph ph-gauge"></i> 28,500 km</span>
+                <span><i class="ph ph-gas-pump"></i> Petrol</span>
+              </div>
+              <h3 class="car-card__name">Hyundai Creta SX</h3>
+              <p class="car-card__location"><i class="ph-fill ph-map-pin"></i> Anna Nagar, Chennai</p>
+              <div class="car-card__footer">
+                <div class="car-card__price">
+                  <span>₹14.2 Lakh</span>
+                  <span class="car-card__emi">EMI ₹24,800/mo</span>
+                </div>
+                <a href="#contact" class="btn btn--primary btn--sm">View Details</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="car-card animate-fade-up" data-type="sedan" data-price="10">
+            <div class="car-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=500&q=80&auto=format"
+                   alt="Honda City 2021"
+                   class="car-card__img"
+                   loading="lazy" />
+              <span class="car-card__badge">Popular</span>
+              <button class="car-card__wish" aria-label="Add to wishlist">
+                <i class="ph ph-heart"></i>
+              </button>
+            </div>
+            <div class="car-card__body">
+              <div class="car-card__meta">
+                <span><i class="ph ph-calendar-blank"></i> 2021</span>
+                <span><i class="ph ph-gauge"></i> 32,000 km</span>
+                <span><i class="ph ph-gas-pump"></i> Petrol</span>
+              </div>
+              <h3 class="car-card__name">Honda City ZX</h3>
+              <p class="car-card__location"><i class="ph-fill ph-map-pin"></i> T. Nagar, Chennai</p>
+              <div class="car-card__footer">
+                <div class="car-card__price">
+                  <span>₹10.5 Lakh</span>
+                  <span class="car-card__emi">EMI ₹18,200/mo</span>
+                </div>
+                <a href="#contact" class="btn btn--primary btn--sm">View Details</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="car-card animate-fade-up" data-type="hatchback" data-price="5">
+            <div class="car-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=500&q=80&auto=format"
+                   alt="Maruti Swift 2023"
+                   class="car-card__img"
+                   loading="lazy" />
+              <span class="car-card__badge">New Stock</span>
+              <button class="car-card__wish" aria-label="Add to wishlist">
+                <i class="ph ph-heart"></i>
+              </button>
+            </div>
+            <div class="car-card__body">
+              <div class="car-card__meta">
+                <span><i class="ph ph-calendar-blank"></i> 2023</span>
+                <span><i class="ph ph-gauge"></i> 8,200 km</span>
+                <span><i class="ph ph-gas-pump"></i> Petrol</span>
+              </div>
+              <h3 class="car-card__name">Maruti Swift VXI</h3>
+              <p class="car-card__location"><i class="ph-fill ph-map-pin"></i> Velachery, Chennai</p>
+              <div class="car-card__footer">
+                <div class="car-card__price">
+                  <span>₹5.8 Lakh</span>
+                  <span class="car-card__emi">EMI ₹10,100/mo</span>
+                </div>
+                <a href="#contact" class="btn btn--primary btn--sm">View Details</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="car-card animate-fade-up" data-type="suv" data-price="20">
+            <div class="car-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=500&q=80&auto=format"
+                   alt="Toyota Fortuner 2020"
+                   class="car-card__img"
+                   loading="lazy" />
+              <span class="car-card__badge">Certified</span>
+              <button class="car-card__wish" aria-label="Add to wishlist">
+                <i class="ph ph-heart"></i>
+              </button>
+            </div>
+            <div class="car-card__body">
+              <div class="car-card__meta">
+                <span><i class="ph ph-calendar-blank"></i> 2020</span>
+                <span><i class="ph ph-gauge"></i> 55,000 km</span>
+                <span><i class="ph ph-gas-pump"></i> Diesel</span>
+              </div>
+              <h3 class="car-card__name">Toyota Fortuner 4x4</h3>
+              <p class="car-card__location"><i class="ph-fill ph-map-pin"></i> Adyar, Chennai</p>
+              <div class="car-card__footer">
+                <div class="car-card__price">
+                  <span>₹26.0 Lakh</span>
+                  <span class="car-card__emi">EMI ₹45,000/mo</span>
+                </div>
+                <a href="#contact" class="btn btn--primary btn--sm">View Details</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="car-card animate-fade-up" data-type="sedan" data-price="8">
+            <div class="car-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1547245324-d777c6f05e80?w=500&q=80&auto=format"
+                   alt="Volkswagen Virtus 2022"
+                   class="car-card__img"
+                   loading="lazy" />
+              <button class="car-card__wish" aria-label="Add to wishlist">
+                <i class="ph ph-heart"></i>
+              </button>
+            </div>
+            <div class="car-card__body">
+              <div class="car-card__meta">
+                <span><i class="ph ph-calendar-blank"></i> 2022</span>
+                <span><i class="ph ph-gauge"></i> 19,000 km</span>
+                <span><i class="ph ph-gas-pump"></i> Petrol</span>
+              </div>
+              <h3 class="car-card__name">VW Virtus GT Plus</h3>
+              <p class="car-card__location"><i class="ph-fill ph-map-pin"></i> OMR, Chennai</p>
+              <div class="car-card__footer">
+                <div class="car-card__price">
+                  <span>₹13.5 Lakh</span>
+                  <span class="car-card__emi">EMI ₹23,400/mo</span>
+                </div>
+                <a href="#contact" class="btn btn--primary btn--sm">View Details</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="car-card animate-fade-up" data-type="muv" data-price="12">
+            <div class="car-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1556189250-72ba954cfc2b?w=500&q=80&auto=format"
+                   alt="Maruti Ertiga 2022"
+                   class="car-card__img"
+                   loading="lazy" />
+              <span class="car-card__badge">7 Seater</span>
+              <button class="car-card__wish" aria-label="Add to wishlist">
+                <i class="ph ph-heart"></i>
+              </button>
+            </div>
+            <div class="car-card__body">
+              <div class="car-card__meta">
+                <span><i class="ph ph-calendar-blank"></i> 2022</span>
+                <span><i class="ph ph-gauge"></i> 24,000 km</span>
+                <span><i class="ph ph-gas-pump"></i> CNG+Petrol</span>
+              </div>
+              <h3 class="car-card__name">Maruti Ertiga ZXI+</h3>
+              <p class="car-card__location"><i class="ph-fill ph-map-pin"></i> Porur, Chennai</p>
+              <div class="car-card__footer">
+                <div class="car-card__price">
+                  <span>₹11.8 Lakh</span>
+                  <span class="car-card__emi">EMI ₹20,500/mo</span>
+                </div>
+                <a href="#contact" class="btn btn--primary btn--sm">View Details</a>
+              </div>
+            </div>
+          </article>
+
+        </div><!-- /cars-grid -->
+
+        <!-- No results message -->
+        <div class="no-results" id="no-results" hidden>
+          <i class="ph ph-car-profile"></i>
+          <p>No cars found for this filter. <a href="#contact">Contact us</a> — we'll find one for you!</p>
+        </div>
+
+        <div class="section-cta animate-fade-up">
+          <a href="#contact" class="btn btn--primary">View All 500+ Cars</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SERVICES SECTION
+    ============================================================ -->
+    <section class="section services-section" id="services" aria-labelledby="services-heading">
+      <div class="container">
+
+        <div class="section-header animate-fade-up">
+          <span class="section-tag">What We Offer</span>
+          <h2 class="section-title" id="services-heading">Our Services</h2>
+          <p class="section-sub">Everything you need — buying, selling, financing, and more</p>
+        </div>
+
+        <div class="services-grid">
+
+          <div class="service-card animate-fade-up">
+            <div class="service-card__icon service-card__icon--blue">
+              <i class="ph-fill ph-car-profile"></i>
+            </div>
+            <h3>Buy a Car</h3>
+            <p>Browse our verified inventory. Every car is inspected at 200+ checkpoints so you buy with total confidence.</p>
+            <a href="#cars" class="service-card__link">Explore Cars <i class="ph ph-arrow-right"></i></a>
+          </div>
+
+          <div class="service-card animate-fade-up">
+            <div class="service-card__icon service-card__icon--green">
+              <i class="ph-fill ph-currency-inr"></i>
+            </div>
+            <h3>Sell Your Car</h3>
+            <p>Get the best price for your car. Free evaluation, instant offer, and hassle-free paperwork handled by us.</p>
+            <a href="#contact" class="service-card__link">Get Valuation <i class="ph ph-arrow-right"></i></a>
+          </div>
+
+          <div class="service-card animate-fade-up">
+            <div class="service-card__icon service-card__icon--purple">
+              <i class="ph-fill ph-bank"></i>
+            </div>
+            <h3>Car Finance</h3>
+            <p>Low interest EMIs starting from ₹9,999/month. Quick approvals from top banks with minimal documentation.</p>
+            <a href="#contact" class="service-card__link">Check EMI <i class="ph ph-arrow-right"></i></a>
+          </div>
+
+          <div class="service-card animate-fade-up">
+            <div class="service-card__icon service-card__icon--orange">
+              <i class="ph-fill ph-steering-wheel"></i>
+            </div>
+            <h3>Free Test Drive</h3>
+            <p>Experience the car before you commit. Schedule a test drive at our showroom or at your doorstep.</p>
+            <a href="#contact" class="service-card__link">Book Now <i class="ph ph-arrow-right"></i></a>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ABOUT SECTION
+    ============================================================ -->
+    <section class="section about-section" id="about" aria-labelledby="about-heading">
+      <div class="container about__inner">
+
+        <div class="about__visual animate-fade-right">
+          <div class="about__img-wrap">
+            <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=700&q=80&auto=format"
+                 alt="Sabari Cars showroom in Chennai"
+                 class="about__img"
+                 loading="lazy" />
+          </div>
+          <div class="about__stat-card">
+            <strong>10+</strong>
+            <span>Years in Business</span>
+          </div>
+        </div>
+
+        <div class="about__content animate-fade-up">
+          <span class="section-tag">About Us</span>
+          <h2 class="section-title" id="about-heading">Chennai's Most Trusted Car Dealership</h2>
+          <p>
+            Founded in 2014, Sabari Cars started with a single goal — to make buying a pre-owned car as
+            simple and transparent as buying a new one. We believe trust is earned, not claimed.
+          </p>
+          <p>
+            Every car in our inventory goes through a rigorous 200-point inspection by certified engineers.
+            Our prices are fixed and transparent — no haggling, no surprises, no hidden charges.
+          </p>
+
+          <ul class="about__checklist">
+            <li><i class="ph-fill ph-check-circle"></i> 200-point inspection on every car</li>
+            <li><i class="ph-fill ph-check-circle"></i> Fixed pricing — no negotiation stress</li>
+            <li><i class="ph-fill ph-check-circle"></i> RC transfer handled end-to-end</li>
+            <li><i class="ph-fill ph-check-circle"></i> 7-day return policy on select cars</li>
+            <li><i class="ph-fill ph-check-circle"></i> Certified and trained sales advisors</li>
+          </ul>
+
+          <a href="#contact" class="btn btn--primary">Talk to an Expert</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         WHY CHOOSE US
+    ============================================================ -->
+    <section class="section why-section" aria-labelledby="why-heading">
+      <div class="container">
+
+        <div class="section-header animate-fade-up">
+          <span class="section-tag">Why Sabari Cars</span>
+          <h2 class="section-title" id="why-heading">The Sabari Difference</h2>
+          <p class="section-sub">We have built a system around your peace of mind</p>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-card animate-fade-up">
+            <div class="why-card__num">01</div>
+            <i class="ph-fill ph-shield-check why-card__icon"></i>
+            <h3>100% Transparency</h3>
+            <p>Full service history, ownership records, and inspection reports shared upfront. No secrets.</p>
+          </div>
+          <div class="why-card animate-fade-up">
+            <div class="why-card__num">02</div>
+            <i class="ph-fill ph-wrench why-card__icon"></i>
+            <h3>200-Point Quality Check</h3>
+            <p>Engine, transmission, body, electronics — every component verified by certified engineers.</p>
+          </div>
+          <div class="why-card animate-fade-up">
+            <div class="why-card__num">03</div>
+            <i class="ph-fill ph-arrows-clockwise why-card__icon"></i>
+            <h3>Easy 3-Step Process</h3>
+            <p>Browse → Book Test Drive → Drive Home. We handle all paperwork so you don't have to.</p>
+          </div>
+          <div class="why-card animate-fade-up">
+            <div class="why-card__num">04</div>
+            <i class="ph-fill ph-hand-coins why-card__icon"></i>
+            <h3>Flexible Financing</h3>
+            <p>Get pre-approved in minutes. We work with 10+ banks to get you the best EMI rate.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PROCESS SECTION
+    ============================================================ -->
+    <section class="section process-section" aria-label="How it works">
+      <div class="container">
+        <div class="section-header animate-fade-up">
+          <span class="section-tag">How It Works</span>
+          <h2 class="section-title">Buy Your Car in 3 Simple Steps</h2>
+        </div>
+        <div class="process-steps">
+          <div class="process-step animate-fade-up">
+            <div class="process-step__circle">1</div>
+            <div class="process-step__connector" aria-hidden="true"></div>
+            <h3>Browse & Shortlist</h3>
+            <p>Search our inventory, filter by budget and type, and shortlist the cars you love.</p>
+          </div>
+          <div class="process-step animate-fade-up">
+            <div class="process-step__circle">2</div>
+            <div class="process-step__connector" aria-hidden="true"></div>
+            <h3>Book Test Drive</h3>
+            <p>Schedule a free test drive at our showroom or at your home — we come to you.</p>
+          </div>
+          <div class="process-step animate-fade-up">
+            <div class="process-step__circle">3</div>
+            <h3>Drive It Home</h3>
+            <p>Complete the paperwork, arrange finance, and drive away your new car the same day.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TESTIMONIALS
+    ============================================================ -->
+    <section class="section testimonials-section" id="testimonials" aria-labelledby="testimonials-heading">
+      <div class="container">
+
+        <div class="section-header animate-fade-up">
+          <span class="section-tag">Customer Reviews</span>
+          <h2 class="section-title" id="testimonials-heading">What Our Customers Say</h2>
+          <div class="star-row" aria-label="4.9 out of 5 stars">
+            <i class="ph-fill ph-star"></i>
+            <i class="ph-fill ph-star"></i>
+            <i class="ph-fill ph-star"></i>
+            <i class="ph-fill ph-star"></i>
+            <i class="ph-fill ph-star"></i>
+            <span>4.9 / 5 on Google (142 reviews)</span>
+          </div>
+        </div>
+
+        <div class="testimonials-slider" id="testimonials-slider" role="region" aria-label="Testimonials slider">
+
+          <div class="testimonial-track" id="testimonial-track">
+
+            <div class="testimonial-card" role="article">
+              <div class="testimonial-card__stars" aria-label="5 stars">
+                <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                <i class="ph-fill ph-star"></i>
+              </div>
+              <blockquote>
+                "Bought a Hyundai Creta from Sabari Cars. The entire process was smooth — no pressure, no
+                hidden charges. The car was exactly as described. Highly recommended!"
+              </blockquote>
+              <div class="testimonial-card__author">
+                <div class="author-avatar">R</div>
+                <div>
+                  <strong>Ramesh Kumar</strong>
+                  <span>Anna Nagar, Chennai</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial-card" role="article">
+              <div class="testimonial-card__stars" aria-label="5 stars">
+                <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                <i class="ph-fill ph-star"></i>
+              </div>
+              <blockquote>
+                "Sold my old Wagon R here. Got a fair price and the paperwork was done within 2 days.
+                The staff was very professional and honest. Will definitely come back for my next car."
+              </blockquote>
+              <div class="testimonial-card__author">
+                <div class="author-avatar">P</div>
+                <div>
+                  <strong>Priya Suresh</strong>
+                  <span>Velachery, Chennai</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial-card" role="article">
+              <div class="testimonial-card__stars" aria-label="5 stars">
+                <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                <i class="ph-fill ph-star"></i>
+              </div>
+              <blockquote>
+                "First time buying a used car and I was nervous. Sabari Cars made it so easy. The
+                inspection report gave me full confidence. Got great EMI options too. Love my Swift!"
+              </blockquote>
+              <div class="testimonial-card__author">
+                <div class="author-avatar">A</div>
+                <div>
+                  <strong>Arjun Mehta</strong>
+                  <span>T. Nagar, Chennai</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial-card" role="article">
+              <div class="testimonial-card__stars" aria-label="4 stars">
+                <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                <i class="ph ph-star"></i>
+              </div>
+              <blockquote>
+                "Very transparent process. The car's service history was shared before I even asked.
+                Minor delay in RC transfer but the team kept me updated throughout. Good experience overall."
+              </blockquote>
+              <div class="testimonial-card__author">
+                <div class="author-avatar">S</div>
+                <div>
+                  <strong>Sunita Rao</strong>
+                  <span>Adyar, Chennai</span>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /testimonial-track -->
+        </div><!-- /testimonials-slider -->
+
+        <!-- Slider Controls -->
+        <div class="slider-controls" aria-label="Slider controls">
+          <button class="slider-btn" id="prev-btn" aria-label="Previous testimonial">
+            <i class="ph ph-caret-left"></i>
+          </button>
+          <div class="slider-dots" id="slider-dots" role="tablist" aria-label="Testimonial navigation dots"></div>
+          <button class="slider-btn" id="next-btn" aria-label="Next testimonial">
+            <i class="ph ph-caret-right"></i>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONTACT SECTION
+    ============================================================ -->
+    <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="container contact__inner">
+
+        <!-- Contact Info -->
+        <div class="contact__info animate-fade-right">
+          <span class="section-tag">Get In Touch</span>
+          <h2 class="section-title" id="contact-heading">Let's Find Your Car Together</h2>
+          <p>Our friendly team is here to help — whether you want to buy, sell, or just get advice.</p>
+
+          <ul class="contact__details">
+            <li>
+              <div class="contact__icon"><i class="ph-fill ph-map-pin"></i></div>
+              <div>
+                <strong>Showroom Address</strong>
+                <span>42, GST Road, Chromepet, Chennai – 600 044</span>
+              </div>
+            </li>
+            <li>
+              <div class="contact__icon"><i class="ph-fill ph-phone"></i></div>
+              <div>
+                <strong>Phone / WhatsApp</strong>
+                <a href="tel:+919876543210">+91 98765 43210</a>
+              </div>
+            </li>
+            <li>
+              <div class="contact__icon"><i class="ph-fill ph-envelope"></i></div>
+              <div>
+                <strong>Email</strong>
+                <a href="mailto:info@sabaricars.in">info@sabaricars.in</a>
+              </div>
+            </li>
+            <li>
+              <div class="contact__icon"><i class="ph-fill ph-clock"></i></div>
+              <div>
+                <strong>Working Hours</strong>
+                <span>Mon – Sat: 9 AM – 7 PM &nbsp;|&nbsp; Sun: 10 AM – 5 PM</span>
+              </div>
+            </li>
+          </ul>
+
+          <a href="https://wa.me/919876543210?text=Hi%20Sabari%20Cars!" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
+            <i class="ph-fill ph-whatsapp-logo"></i> Chat on WhatsApp
+          </a>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact__form-wrap animate-fade-up">
+          <form class="contact-form" id="contact-form" novalidate aria-label="Contact form">
+            <h3>Book a Test Drive / Get a Callback</h3>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="f-name">Your Name *</label>
+                <input type="text" id="f-name" name="name" placeholder="Ramesh Kumar" required />
+                <span class="form-error" id="name-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="f-phone">Phone Number *</label>
+                <input type="tel" id="f-phone" name="phone" placeholder="+91 98765 43210" required />
+                <span class="form-error" id="phone-error"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="f-email">Email Address</label>
+              <input type="email" id="f-email" name="email" placeholder="you@example.com" />
+              <span class="form-error" id="email-error"></span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="f-service">I'm Interested In</label>
+                <select id="f-service" name="service">
+                  <option value="buy">Buy a Car</option>
+                  <option value="sell">Sell My Car</option>
+                  <option value="testdrive">Book Test Drive</option>
+                  <option value="finance">Car Finance</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="f-budget">Budget (optional)</label>
+                <select id="f-budget" name="budget">
+                  <option value="">Any Budget</option>
+                  <option value="under5">Under ₹5 Lakh</option>
+                  <option value="5to10">₹5 – ₹10 Lakh</option>
+                  <option value="10to20">₹10 – ₹20 Lakh</option>
+                  <option value="above20">Above ₹20 Lakh</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="f-message">Message (optional)</label>
+              <textarea id="f-message" name="message" rows="3"
+                        placeholder="Any specific car in mind or questions?"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--full" id="submit-btn">
+              <span id="btn-text">Submit Enquiry</span>
+              <i class="ph ph-paper-plane-tilt" id="btn-icon"></i>
+            </button>
+
+            <!-- Success message -->
+            <div class="form-success" id="form-success" hidden role="status">
+              <i class="ph-fill ph-check-circle"></i>
+              Thank you! We'll call you within 30 minutes.
+            </div>
+
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer__inner">
+
+      <div class="footer__brand">
+        <a href="#" class="navbar__logo footer__logo" aria-label="Sabari Cars">
+          <span class="logo__icon"><i class="ph-fill ph-steering-wheel"></i></span>
+          <span class="logo__text"><strong>Sabari</strong><span>Cars</span></span>
+        </a>
+        <p>Chennai's most trusted certified pre-owned car dealership. Fixed prices, verified cars, zero pressure.</p>
+        <div class="footer__social">
+          <a href="#" aria-label="Facebook"><i class="ph-fill ph-facebook-logo"></i></a>
+          <a href="#" aria-label="Instagram"><i class="ph-fill ph-instagram-logo"></i></a>
+          <a href="https://wa.me/919876543210" aria-label="WhatsApp"><i class="ph-fill ph-whatsapp-logo"></i></a>
+          <a href="https://youtube.com" aria-label="YouTube"><i class="ph-fill ph-youtube-logo"></i></a>
+        </div>
+      </div>
+
+      <div class="footer__links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#cars">Buy a Car</a></li>
+          <li><a href="#services">Sell My Car</a></li>
+          <li><a href="#services">Car Finance</a></li>
+          <li><a href="#contact">Book Test Drive</a></li>
+          <li><a href="#about">About Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__links">
+        <h4>Car Types</h4>
+        <ul>
+          <li><a href="#cars">SUVs</a></li>
+          <li><a href="#cars">Sedans</a></li>
+          <li><a href="#cars">Hatchbacks</a></li>
+          <li><a href="#cars">MUVs / MPVs</a></li>
+          <li><a href="#cars">Budget Cars</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__contact">
+        <h4>Contact</h4>
+        <p><i class="ph ph-map-pin"></i> 42, GST Road, Chromepet, Chennai – 600 044</p>
+        <p><a href="tel:+919876543210"><i class="ph ph-phone"></i> +91 98765 43210</a></p>
+        <p><a href="mailto:info@sabaricars.in"><i class="ph ph-envelope"></i> info@sabaricars.in</a></p>
+        <p><i class="ph ph-clock"></i> Mon–Sat 9AM–7PM</p>
+      </div>
+
+    </div>
+
+    <div class="footer__bottom">
+      <div class="container">
+        <p>© 2025 Sabari Cars. All rights reserved. | Built with Dhanaa ❤️ in Chennai</p>
+        <p><a href="#">Privacy Policy</a> · <a href="#">Terms of Use</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to top button -->
+  <button class="scroll-top" id="scroll-top" aria-label="Scroll to top" hidden>
+    <i class="ph ph-arrow-up"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
