@@ -466,24 +466,49 @@ const initContactForm = () => {
     submitBtn.disabled = true;
     if (btnText) btnText.textContent = 'Sending…';
 
-    // Simulate async API call (replace with real fetch in production)
-    await new Promise(resolve => setTimeout(resolve, 1400));
+     // from EmailJS dashboard
+  emailjs.send("service_75r8bjh", "template_o8x1umc", {
+  name: nameInput.value,
+  phone: phoneInput.value,
+  email: emailInput.value,
+  service: document.getElementById('f-service').value,
+  budget: document.getElementById('f-budget').value,
+  message: document.getElementById('f-message').value
+})
+.then(function(response) {
+    console.log("SUCCESS!", response.status, response.text);
 
-    // Success state
     submitBtn.disabled = false;
-    if (btnText) btnText.textContent = 'Submit Enquiry';
-
-    if (formSuccess) {
-      formSuccess.hidden = false;
-      formSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
+    btnText.textContent = 'Submit Enquiry';
+    formSuccess.hidden = false;
     form.reset();
-
-    // Hide success after 6 seconds
     setTimeout(() => {
-      if (formSuccess) formSuccess.hidden = true;
+      formSuccess.hidden = true;
     }, 6000);
+
+}, function(error) {
+    console.log("FAILED...", error);
+
+    submitBtn.disabled = false;
+    btnText.textContent = 'Submit Enquiry';
+    alert("Failed to send. Try again.");
+});
+
+    // // Success state
+    // submitBtn.disabled = false;
+    // if (btnText) btnText.textContent = 'Submit Enquiry';
+
+    // if (formSuccess) {
+    //   formSuccess.hidden = false;
+    //   formSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    // }
+
+    // form.reset();
+
+    // // Hide success after 6 seconds
+    // setTimeout(() => {
+    //   if (formSuccess) formSuccess.hidden = true;
+    // }, 6000);
   });
 };
 

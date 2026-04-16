@@ -1594,6 +1594,10 @@ input, select, textarea {
   margin-top: 14px;
 }
 
+.form-success[hidden] {
+  display: none !important;
+}
+
 .form-success i {
   font-size: 1.25rem;
 }

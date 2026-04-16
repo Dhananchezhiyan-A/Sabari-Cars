@@ -13,6 +13,14 @@
 
   <!-- Phosphor Icons (lightweight icon set) -->
   <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+    <!--from EmailJS dashboard -->
+  <script>
+  (function(){
+    emailjs.init("xwX9bNkxCFatLeOWf");
+  })();
+  </script>
 
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -861,7 +869,7 @@
               <i class="ph ph-paper-plane-tilt" id="btn-icon"></i>
             </button>
 
-            <!-- Success message -->
+            <!-- Success message-->
             <div class="form-success" id="form-success" hidden role="status">
               <i class="ph-fill ph-check-circle"></i>
               Thank you! We'll call you within 30 minutes.
